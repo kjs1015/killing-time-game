@@ -604,26 +604,47 @@ function monSprite(type, v, f, white) {
   SPR.set(key, c); return c;
 }
 
-// 거미 로봇 몸통 (오른쪽을 바라보는 모습)
-const ROBOT = makeSprite(68, g => {
-  g.save(); g.translate(-11, 0);
-  let gr = g.createRadialGradient(-4, -5, 1, 0, 0, 16); gr.addColorStop(0, '#5c5c62'); gr.addColorStop(.6, '#2a2a2e'); gr.addColorStop(1, '#0e0e10');
-  g.beginPath(); g.ellipse(0, 0, 15, 12.5, 0, 0, TAU); g.fillStyle = gr; g.fill(); g.strokeStyle = '#050506'; g.lineWidth = 1.2; g.stroke();
-  g.strokeStyle = 'rgba(0,0,0,.6)'; g.lineWidth = 1;
-  for (const x of [-8, -2, 4]) { g.beginPath(); g.ellipse(x, 0, 2.5, 12 * Math.sqrt(1 - (x / 15) ** 2), 0, -Math.PI / 2, Math.PI / 2); g.stroke(); }
-  g.beginPath(); g.moveTo(-5, -4); g.arcTo(4, -4, 4, 4, 2.5); g.arcTo(4, 4, -5, 4, 2.5); g.arcTo(-5, 4, -5, -4, 2.5); g.arcTo(-5, -4, 4, -4, 2.5); g.closePath();
-  g.fillStyle = '#140b05'; g.fill(); g.strokeStyle = '#ff7a1a'; g.lineWidth = 1; g.stroke();
-  g.restore();
-  g.fillStyle = '#19191b'; g.beginPath(); g.ellipse(2, 0, 4, 6, 0, 0, TAU); g.fill();
-  gr = g.createRadialGradient(6, -5, 1, 9, 0, 13); gr.addColorStop(0, '#6c6c72'); gr.addColorStop(.55, '#333338'); gr.addColorStop(1, '#111113');
-  g.beginPath(); g.moveTo(-1, -8); g.quadraticCurveTo(14, -11, 20, -4); g.quadraticCurveTo(22, 0, 20, 4); g.quadraticCurveTo(14, 11, -1, 8); g.quadraticCurveTo(-3, 0, -1, -8); g.closePath();
-  g.fillStyle = gr; g.fill(); g.strokeStyle = '#050506'; g.lineWidth = 1.2; g.stroke();
-  g.strokeStyle = 'rgba(255,255,255,.14)'; g.lineWidth = .8; g.beginPath(); g.moveTo(1, -6); g.quadraticCurveTo(12, -8, 17, -3); g.stroke();
-  g.strokeStyle = 'rgba(0,0,0,.5)'; g.beginPath(); g.moveTo(3, 6); g.quadraticCurveTo(12, 8, 17, 3); g.stroke();
-  g.strokeStyle = '#ff7a1a'; g.lineWidth = 1.6; g.lineCap = 'round';
-  g.beginPath(); g.moveTo(-25, 0); g.lineTo(-20, 0); g.moveTo(5, -7.6); g.lineTo(9.5, -8.3); g.moveTo(5, 7.6); g.lineTo(9.5, 8.3); g.stroke();
-  g.fillStyle = '#0a0a0b'; for (let i = 0; i < 3; i++) { g.fillRect(-17 + i * 3.2, -10, 1.6, 3); g.fillRect(-17 + i * 3.2, 7, 1.6, 3); }
-  g.fillStyle = '#0c0c0d'; g.beginPath(); g.ellipse(18.5, 0, 3, 6, 0, 0, TAU); g.fill();
+// 4족 터렛 로봇: 차체(진행 방향) + 포탑(조준 방향). 둘 다 오른쪽을 바라보는 모습으로 그린다
+const CHASSIS = makeSprite(64, g => {
+  g.beginPath();
+  for (let i = 0; i < 8; i++) { const an = i / 8 * TAU + Math.PI / 8; g.lineTo(Math.cos(an) * 17, Math.sin(an) * 14.5); }
+  g.closePath();
+  let gr = g.createRadialGradient(-5, -6, 1, 0, 0, 19); gr.addColorStop(0, '#55555b'); gr.addColorStop(.6, '#26262a'); gr.addColorStop(1, '#0c0c0e');
+  g.fillStyle = gr; g.fill(); g.strokeStyle = '#040405'; g.lineWidth = 1.4; g.stroke();
+  // 장갑판과 이음선
+  g.strokeStyle = 'rgba(0,0,0,.65)'; g.lineWidth = 1;
+  g.beginPath(); g.moveTo(-10, -12); g.lineTo(-10, 12); g.moveTo(9, -12); g.lineTo(9, 12); g.moveTo(-10, 0); g.lineTo(-16, 0); g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,.12)'; g.beginPath(); g.moveTo(-9, -11.5); g.lineTo(8, -11.5); g.stroke();
+  // 뒤쪽 배기구
+  g.fillStyle = '#060607'; for (let i = -1; i <= 1; i++) g.fillRect(-15.5, i * 4 - 1, 4, 2);
+  // 주황 포인트: 앞쪽 셰브론, 옆 줄무늬
+  g.strokeStyle = '#ff7a1a'; g.lineWidth = 1.8; g.lineCap = 'round'; g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(12, -5); g.lineTo(15, 0); g.lineTo(12, 5); g.stroke();
+  g.lineWidth = 1.4; g.beginPath(); g.moveTo(-6, -13); g.lineTo(5, -13); g.moveTo(-6, 13); g.lineTo(5, 13); g.stroke();
+  // 포탑 받침 링
+  g.beginPath(); g.arc(0, 0, 11.5, 0, TAU); g.fillStyle = '#121214'; g.fill(); g.strokeStyle = '#2e2e33'; g.lineWidth = 1.2; g.stroke();
+  for (let i = 0; i < 12; i++) { const an = i / 12 * TAU; g.fillStyle = '#3a3a40'; g.fillRect(Math.cos(an) * 10 - .6, Math.sin(an) * 10 - .6, 1.2, 1.2); }
+});
+const TURRET = makeSprite(70, g => {
+  // 포신 두 개
+  for (const y of [-3.8, 3.8]) {
+    const gr = g.createLinearGradient(0, y - 1.6, 0, y + 1.6); gr.addColorStop(0, '#8a8a92'); gr.addColorStop(.5, '#4a4a50'); gr.addColorStop(1, '#1c1c1f');
+    g.fillStyle = gr; g.fillRect(5, y - 1.6, 21, 3.2);
+    g.fillStyle = '#18181b'; g.fillRect(23, y - 2.3, 5.5, 4.6);
+    g.fillStyle = '#ff7a1a'; g.fillRect(19, y - 1.7, 1.6, 3.4);
+  }
+  // 뒤쪽 평형추
+  g.fillStyle = '#1a1a1d'; g.beginPath(); g.moveTo(-8, -7); g.lineTo(-14, -5); g.lineTo(-14, 5); g.lineTo(-8, 7); g.closePath(); g.fill();
+  g.strokeStyle = '#040405'; g.lineWidth = 1; g.stroke();
+  // 포탑 돔
+  g.beginPath(); g.moveTo(-9, -8.5); g.quadraticCurveTo(4, -11, 11, -6); g.lineTo(12.5, 0); g.lineTo(11, 6); g.quadraticCurveTo(4, 11, -9, 8.5); g.quadraticCurveTo(-11.5, 0, -9, -8.5); g.closePath();
+  const gr = g.createRadialGradient(-1, -4, 1, 1, 0, 13); gr.addColorStop(0, '#77777e'); gr.addColorStop(.55, '#38383d'); gr.addColorStop(1, '#141416');
+  g.fillStyle = gr; g.fill(); g.strokeStyle = '#040405'; g.lineWidth = 1.3; g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,.18)'; g.lineWidth = .9; g.beginPath(); g.moveTo(-6, -7); g.quadraticCurveTo(4, -9, 9, -5); g.stroke();
+  // 주황 줄무늬 + 센서 구멍
+  g.fillStyle = '#ff7a1a'; g.fillRect(-7, -1.1, 10, 2.2);
+  g.fillStyle = '#0a0a0b'; g.beginPath(); g.arc(7.5, -5, 2, 0, TAU); g.fill();
+  g.fillStyle = '#0a0a0b'; g.beginPath(); g.arc(-3, 5, 1.2, 0, TAU); g.arc(1, 5.6, 1.2, 0, TAU); g.fill();
 });
 // 자원
 const NODE_SPR = {
@@ -724,28 +745,32 @@ function recalc() {
 }
 function banner(text, col) { G.banners.push({ text, col: col || '#ffb35a', t: 0 }); if (G.banners.length > 4) G.banners.splice(1, 1); }
 
-// ═════════ 거미 로봇 다리 ═════════
-const LEG_F = [24, 10, -6, -22], LEG_H = [12, 7, 2, -3];
-function legIdeal(side, i) {
-  const cf = Math.cos(R.face), sf = Math.sin(R.face), a = LEG_F[i], b = side * 31;
-  return [R.x + cf * a - sf * b, R.y + sf * a + cf * b];
+// ═════════ 4족 다리 (다리마다 90도 범위 안에서만 움직인다) ═════════
+const LEG_A = [-Math.PI / 4, Math.PI / 4, Math.PI * 3 / 4, -Math.PI * 3 / 4]; // 앞왼, 앞오, 뒤오, 뒤왼
+const LEG_LIM = Math.PI / 4, HIP_R = 12, LEG_MIN = 16, LEG_MAX = 40, LEG_REST = 29;
+function legHip(L) { const ba = R.face + L.a; return [R.x + Math.cos(ba) * HIP_R, R.y + Math.sin(ba) * HIP_R, ba]; }
+function legClamp(L, px, py) { // 발 위치를 그 다리의 90도 부채꼴 안으로 끌어온다
+  const [hx, hy, ba] = legHip(L);
+  let an = Math.atan2(py - hy, px - hx) - ba; an = Math.atan2(Math.sin(an), Math.cos(an));
+  an = clamp(an, -LEG_LIM, LEG_LIM);
+  const d = clamp(Math.hypot(px - hx, py - hy), LEG_MIN, LEG_MAX);
+  return [hx + Math.cos(ba + an) * d, hy + Math.sin(ba + an) * d];
 }
+function legIdeal(L) { const [hx, hy, ba] = legHip(L); return [hx + Math.cos(ba) * LEG_REST, hy + Math.sin(ba) * LEG_REST]; }
 function resetLegs() {
-  R.legs = [];
-  for (const side of [-1, 1]) for (let i = 0; i < 4; i++) {
-    const p = legIdeal(side, i);
-    R.legs.push({ side, i, x: p[0], y: p[1], fx: p[0], fy: p[1], tx: p[0], ty: p[1], t: 1, g: (i + (side > 0 ? 1 : 0)) % 2 });
-  }
+  R.legs = LEG_A.map((a, i) => {
+    const L = { i, a, g: i % 2, t: 1 }; const p = legIdeal(L);
+    return Object.assign(L, { x: p[0], y: p[1], fx: p[0], fy: p[1], tx: p[0], ty: p[1] });
+  });
 }
 function updLegs(dt, vx, vy) {
   for (const L of R.legs) {
-    if (L.t < 1) { L.t = Math.min(1, L.t + dt / .1); const e = L.t * L.t * (3 - 2 * L.t); L.x = L.fx + (L.tx - L.fx) * e; L.y = L.fy + (L.ty - L.fy) * e; continue; }
-    const [ix, iy] = legIdeal(L.side, L.i);
-    const far = Math.hypot(ix - L.x, iy - L.y);
-    if (far > 15) {
-      if (far < 40 && R.legs.some(o => o.t < 1 && o.g !== L.g)) continue;
-      L.fx = L.x; L.fy = L.y; L.tx = ix + vx * .1; L.ty = iy + vy * .1; L.t = 0;
-    }
+    if (L.t < 1) { L.t = Math.min(1, L.t + dt / .12); const e = L.t * L.t * (3 - 2 * L.t); L.x = L.fx + (L.tx - L.fx) * e; L.y = L.fy + (L.ty - L.fy) * e; continue; }
+    const [ix, iy] = legIdeal(L), [cx, cy] = legClamp(L, L.x, L.y);
+    const out = Math.hypot(cx - L.x, cy - L.y) > 1.5, far = Math.hypot(ix - L.x, iy - L.y);
+    if (!out && far < 14) continue;
+    if (!out && far < 32 && R.legs.some(o => o.t < 1 && o.g !== L.g)) continue; // 대각선 두 다리씩 번갈아 딛기
+    L.fx = cx; L.fy = cy; [L.tx, L.ty] = legClamp(L, ix + vx * .13, iy + vy * .13); L.t = 0;
   }
 }
 
@@ -1380,7 +1405,7 @@ function drawNode(n) {
   if (R.mining === n) {
     ctx.globalCompositeOperation = 'lighter';
     ctx.strokeStyle = 'rgba(255,150,50,.7)'; ctx.lineWidth = 2; ctx.setLineDash([3, 5]); ctx.lineDashOffset = -G.t * 60;
-    line(R.x + Math.cos(R.face) * 18, R.y + Math.sin(R.face) * 18, n.x + rand(-3, 3), n.y + rand(-3, 3)); ctx.setLineDash([]);
+    line(R.x + Math.cos(R.face) * 16, R.y + Math.sin(R.face) * 16, n.x + rand(-3, 3), n.y + rand(-3, 3)); ctx.setLineDash([]);
     ctx.drawImage(GLOW_O, n.x - 12, n.y - 12, 24, 24);
     ctx.globalCompositeOperation = 'source-over';
     ctx.fillStyle = 'rgba(0,0,0,.7)'; ctx.fillRect(n.x - 16, n.y + 20, 32, 4);
@@ -1429,41 +1454,46 @@ function drawEyes(m) {
 }
 function drawRobot() {
   if (R.dead > 0) return;
-  const blink = R.inv > 0 && Math.floor(G.t * 20) % 2;
-  if (blink) ctx.globalAlpha = .55;
+  const blink = R.inv > 0 && Math.floor(G.t * 20) % 2, A = blink ? .55 : 1;
+  ctx.globalAlpha = A;
   const cf = Math.cos(R.face), sf = Math.sin(R.face);
-  ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.beginPath(); ctx.ellipse(R.x + 4, R.y + 8, 34, 26, R.face, 0, TAU); ctx.fill();
+  ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.beginPath(); ctx.ellipse(R.x + 4, R.y + 8, 30, 27, 0, 0, TAU); ctx.fill();
   ctx.lineCap = 'round';
   for (const L of R.legs) {
-    const hx = R.x + cf * LEG_H[L.i] - sf * L.side * 8, hy = R.y + sf * LEG_H[L.i] + cf * L.side * 8;
-    const lift = L.t < 1 ? Math.sin(Math.PI * L.t) * 7 : 0;
-    const mx = (hx + L.x) / 2, my = (hy + L.y) / 2, ox = mx - R.x, oy = my - R.y, ol = Math.hypot(ox, oy) || 1;
-    const kx = mx + ox / ol * (7 + lift), ky = my + oy / ol * (7 + lift);
-    ctx.strokeStyle = '#08080a'; ctx.lineWidth = 6; line(hx, hy, kx, ky);
-    ctx.strokeStyle = '#3a3a3f'; ctx.lineWidth = 4; line(hx, hy, kx, ky);
-    ctx.strokeStyle = 'rgba(160,160,170,.55)'; ctx.lineWidth = 1; line(hx - .8, hy - .8, kx - .8, ky - .8);
-    ctx.strokeStyle = '#08080a'; ctx.lineWidth = 3.6; line(kx, ky, L.x, L.y);
-    ctx.strokeStyle = '#55555b'; ctx.lineWidth = 2; line(kx, ky, L.x, L.y);
-    ctx.fillStyle = '#121214'; ctx.beginPath(); ctx.arc(kx, ky, 2.6, 0, TAU); ctx.fill();
-    ctx.strokeStyle = 'rgba(255,122,26,.85)'; ctx.lineWidth = .9; ctx.stroke();
-    ctx.fillStyle = '#7a7a80'; ctx.beginPath(); ctx.arc(L.x, L.y, 1.4, 0, TAU); ctx.fill();
+    const [hx, hy] = legHip(L), [fx, fy] = legClamp(L, L.x, L.y);
+    const lift = L.t < 1 ? Math.sin(Math.PI * L.t) : 0;
+    const dx = fx - hx, dy = fy - hy, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
+    const kx = hx + dx * .5 + ux * (3 + lift * 4), ky = hy + dy * .5 + uy * (3 + lift * 4);
+    ctx.strokeStyle = '#060607'; ctx.lineWidth = 9; line(hx, hy, kx, ky);
+    ctx.strokeStyle = '#38383d'; ctx.lineWidth = 6.6; line(hx, hy, kx, ky);
+    ctx.strokeStyle = 'rgba(175,175,185,.45)'; ctx.lineWidth = 1.2; line(hx - uy * 2, hy + ux * 2, kx - uy * 2, ky + ux * 2);
+    ctx.strokeStyle = 'rgba(255,122,26,.85)'; ctx.lineWidth = 1.5; line(hx + dx * .18, hy + dy * .18, hx + dx * .38, hy + dy * .38);
+    ctx.strokeStyle = '#060607'; ctx.lineWidth = 5; line(kx, ky, fx, fy);
+    ctx.strokeStyle = '#5b5b62'; ctx.lineWidth = 3; line(kx, ky, fx, fy);
+    ctx.fillStyle = '#18181b'; ctx.beginPath(); ctx.arc(kx, ky, 3.8, 0, TAU); ctx.fill();
+    ctx.strokeStyle = '#ff7a1a'; ctx.lineWidth = 1.1; ctx.stroke();
+    const pr = 3.6 + lift * 1.6;
+    ctx.fillStyle = '#2b2b30'; ctx.beginPath(); ctx.arc(fx, fy, pr, 0, TAU); ctx.fill();
+    ctx.strokeStyle = '#060607'; ctx.lineWidth = 1.2; ctx.stroke();
   }
-  blit(ROBOT, R.x, R.y, R.face);
+  blit(CHASSIS, R.x, R.y, R.face);
+  for (const L of R.legs) {
+    const [hx, hy] = legHip(L);
+    ctx.fillStyle = '#26262b'; ctx.beginPath(); ctx.arc(hx, hy, 3.6, 0, TAU); ctx.fill();
+    ctx.strokeStyle = '#ff7a1a'; ctx.lineWidth = 1; ctx.stroke();
+  }
   ctx.globalCompositeOperation = 'lighter';
-  const fr = R.cargo / R.cargoMax, ax = R.x - cf * 11, ay = R.y - sf * 11, gs = 8 + 14 * fr;
-  ctx.globalAlpha = (blink ? .5 : 1) * (.25 + .75 * fr); ctx.drawImage(GLOW_O, ax - gs, ay - gs, gs * 2, gs * 2);
-  ctx.globalAlpha = blink ? .5 : 1;
-  for (const sd of [-1, 1]) { const ex = R.x + cf * 18.5 - sf * sd * 3.2, ey = R.y + sf * 18.5 + cf * sd * 3.2; ctx.drawImage(GLOW_O, ex - 5, ey - 5, 10, 10); }
+  const fr = R.cargo / R.cargoMax, ax = R.x - cf * 14, ay = R.y - sf * 14, gs = 7 + 13 * fr;
+  ctx.globalAlpha = A * (.25 + .75 * fr); ctx.drawImage(GLOW_O, ax - gs, ay - gs, gs * 2, gs * 2);
+  ctx.globalAlpha = A; ctx.globalCompositeOperation = 'source-over';
+  blit(TURRET, R.x, R.y, R.aim);
+  const ca = Math.cos(R.aim), sa = Math.sin(R.aim);
+  ctx.globalCompositeOperation = 'lighter';
+  const ex = R.x + ca * 7.5 + sa * 5, ey = R.y + sa * 7.5 - ca * 5;
+  ctx.drawImage(GLOW_O, ex - 6, ey - 6, 12, 12);
+  if (R.overT > 0) for (const o of [-3.8, 3.8]) ctx.drawImage(GLOW_W, R.x + ca * 22 - sa * o - 5, R.y + sa * 22 + ca * o - 5, 10, 10);
+  if (R.muzzle > 0) ctx.drawImage(GLOW_O, R.x + ca * 31 - 13, R.y + sa * 31 - 13, 26, 26);
   ctx.globalCompositeOperation = 'source-over';
-  // 포탑
-  ctx.save(); ctx.translate(R.x + cf * 5, R.y + sf * 5); ctx.rotate(R.aim);
-  ctx.fillStyle = '#7d7d84'; ctx.fillRect(4, -3.6, 15, 2.6); ctx.fillRect(4, 1, 15, 2.6);
-  ctx.fillStyle = R.overT > 0 ? '#fff0c8' : '#ff7a1a'; ctx.fillRect(18, -4, 3, 8);
-  ctx.fillStyle = '#202023'; ctx.beginPath(); ctx.arc(0, 0, 7.5, 0, TAU); ctx.fill();
-  ctx.strokeStyle = '#ff7a1a'; ctx.lineWidth = 1.3; ctx.stroke();
-  ctx.fillStyle = '#3c3c41'; ctx.beginPath(); ctx.arc(-1, -1, 3.2, 0, TAU); ctx.fill();
-  if (R.muzzle > 0) { ctx.globalCompositeOperation = 'lighter'; ctx.drawImage(GLOW_O, 14, -12, 24, 24); ctx.globalCompositeOperation = 'source-over'; }
-  ctx.restore();
   ctx.globalAlpha = 1;
   if (R.c.drone) {
     const n = 1 + (R.c.drone >= 3) + (R.c.drone >= 5);
