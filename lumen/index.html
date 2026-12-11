@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>루멘: 마지막 불꽃</title>
-<meta name="claude:search" content="A tablet-first dark survival defense game: pilot a gunmetal spider robot with orange lights that guards a soft white-gold light core in a pitch-black world of shadow monsters with glowing red eyes. Mine wood, coal and crystals and burn monster remains to keep the core's flame above a threshold and purify the world in five stages, draw upgrade, repair and skill cards that fly into a hotbar, and buy permanent robot upgrades in the lobby. A roguelite, tower-defense, survivor-like action game with touch joystick controls.">
+<meta name="claude:search" content="A tablet-first dark survival defense game: pilot a gunmetal spider robot with orange lights that guards a soft white-gold light core in a pitch-black world invaded by black humanoid war machines built to imitate people, with glowing red visors. Mine wood, coal and crystals and burn machine wreckage to keep the core's flame above a threshold and purify the world in five stages, draw upgrade, repair and skill cards that fly into a hotbar, and buy permanent robot upgrades in the lobby. A roguelite, tower-defense, survivor-like action game with touch joystick controls.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap" rel="stylesheet">
@@ -135,8 +135,9 @@
   <h1>루멘</h1>
   <p style="color:var(--or2);margin-top:8px;font:400 18px var(--hd);letter-spacing:3px">마지막 불꽃</p>
   <p class="story">세계는 어둠에 잠겼고, 남은 빛은 단 하나, <b>루멘</b>뿐이다.<br>
-    너는 정화용 거미 로봇 <b>L-8</b>. 어둠 속 자원과 기계 군단의 잔해를 모아 불꽃에 던져 넣어라.<br>
-    불꽃이 충분히 오래 타오르면 어둠이 한 겹씩 걷힌다. 다섯 겹을 걷어내면 세계가 돌아온다.</p>
+    어둠은 <b>사람을 흉내 내도록 만든 침공 병기</b>를 보냈다. 걷는 법, 서는 법, 무기를 드는 법까지 사람을 베꼈지만 그 안에 사람은 없다.<br>
+    너는 정화용 거미 로봇 <b>L-8</b>. 병기의 잔해와 자원을 불꽃에 던져 넣어라.
+    불꽃이 오래 타오를수록 어둠이 한 겹씩 걷힌다. 다섯 겹을 걷어내면 세계가 돌아온다.</p>
   <div class="shards"><span id="shardIco"></span>빛 파편 <b id="shardN">0</b></div>
   <p style="font-size:13px">L-8이 쓰러져 돌아올 때마다 파편으로 영구 강화할 수 있다.</p>
   <div class="meta" id="metaGrid"></div>
@@ -160,7 +161,7 @@
       <li><b>카드와 핫바</b>: 레벨이 오르면 카드 3장이 날아온다. 고른 카드는 아래 핫바에 쌓인다. 스킬 칸(오른쪽 큰 칸)을 누르면 스킬 발동. 1회용·3회용이라 다 쓰면 사라진다. (키보드: 1~4)</li>
       <li><b>일시정지</b>: 오른쪽 위 버튼. 앱을 벗어나도 자동으로 멈춘다.</li>
     </ul>
-    <p>어둠의 기계 군단 17종: 그림자 병사, 추적자, 제트 강하병, 흡광병(화력을 빼앗음), 결합체(부서지면 둘로 갈라짐), 잔해 병사, 방패병(단단함), 사격병, 자폭병, 은폐 요원(가끔 모습이 사라짐), 돌격병, 수리병, 지휘관(부하를 부름), 약탈자(실은 연료를 훔쳐 달아남), 포박병(줄을 쏴 느려지게 함), 공허 거인, 어둠의 심장. 단계가 오를수록 <b>핏빛·칠흑·빛 삼킨 변종</b>이 섞여 나온다.</p>
+    <p>적은 어둠이 사람을 흉내 내도록 만든 <b>침공 병기</b>다. 17종:  그림자 병사, 추적자, 제트 강하병, 흡광병(화력을 빼앗음), 결합체(부서지면 둘로 갈라짐), 잔해 병사, 방패병(단단함), 사격병, 자폭병, 은폐 요원(가끔 모습이 사라짐), 돌격병, 수리병, 지휘관(부하를 부름), 약탈자(실은 연료를 훔쳐 달아남), 포박병(줄을 쏴 느려지게 함), 공허 거인, 어둠의 심장. 단계가 오를수록 <b>핏빛·칠흑·빛 삼킨 변종</b>이 섞여 나온다.</p>
   </div>
   <div class="btns"><button class="main" id="helpBack">알겠다</button></div>
 </div>
@@ -285,10 +286,10 @@ const STAGES = [
   { need: 420, th: 65, decay: 3.4, spawn: 3.0, hp: 5.0, dmg: 2.5, light: 490, pool: P5, variant: .22, wave: 36, boss: true },
 ];
 const CLEAR_TXT = [
-  '빛이 넓어졌다. 하지만 어둠도 눈치챘다… 적이 훨씬 강해진다!',
-  '정화된 땅에 풀이 돋기 시작한다.',
-  '땅이 울린다. 공허의 거인들이 깨어난다.',
-  '마지막 단계. 어둠의 심장이 다가온다.',
+  '빛이 넓어졌다. 병기들이 L-8을 학습하기 시작한다… 적이 훨씬 강해진다!',
+  '정화된 땅에 풀이 돋는다. 병기들이 사람처럼 대열을 맞추기 시작했다.',
+  '땅이 울린다. 사람을 열 배로 부풀려 베낀 공허 거인이 깨어난다.',
+  '마지막 단계. 모든 병기를 찍어 낸 원형, 어둠의 심장이 다가온다.',
 ];
 
 // ═════════ 적 17종 + 변종 ═════════
@@ -782,6 +783,7 @@ function newRun() {
   resetLegs(); makeDecor();
   for (let i = 0; i < 26; i++) spawnNode(true);
   banner('세계가 어둠에 잠겼다…', '#d8cfc6');
+  banner('사람의 모습을 흉내 낸 병기들이 몰려온다', '#ff8a6a');
   banner('마지막 빛, 루멘을 지켜라', '#ffb35a');
   banner('잔해와 자원을 모아 코어로 가져가라', '#ffb35a');
   renderHotbar();
@@ -899,12 +901,12 @@ function spawning(dt) {
     G.waveT = Math.max(45, 80 - G.stage * 8);
     const a = rand(0, TAU);
     for (let i = 0; i < st.wave; i++) { const [x, y] = edgePos(a + rand(-.35, .35)); spawnMon(pickW(st.pool), x, y, true); }
-    banner(`${dirName(a)}쪽에서 어둠의 파도가 몰려온다!`, '#ff5a3c');
+    banner(`${dirName(a)}쪽에서 병기 대열이 몰려온다!`, '#ff5a3c');
     G.waveArrow = { a, t: 5 };
   }
   if (st.boss && !G.bossSpawned && G.stageT > 20) {
     G.bossSpawned = true; const [x, y] = edgePos(); spawnMon('boss', x, y, true);
-    banner('어둠의 심장이 깨어났다!', '#ff3b2a'); sfx('boom');
+    banner('어둠의 심장이 깨어났다! 모든 병기의 원형이다', '#ff3b2a'); sfx('boom');
   }
 }
 
@@ -942,7 +944,7 @@ function killMon(m) {
   if (m.d.split) for (let i = 0; i < 2; i++) spawnMon('mini', m.x + rand(-12, 12), m.y + rand(-12, 12), true);
   if (m.d.boss) {
     G.bossKilled = true; G.core.hp = Math.min(G.core.maxHp, G.core.hp + G.core.maxHp * .3);
-    banner('어둠의 심장을 부쉈다! 코어 회복', '#ffb35a'); sfx('stage'); G.shake = .6;
+    banner('어둠의 심장을 부쉈다! 원형을 잃은 병기들이 흔들린다', '#ffb35a'); banner('코어 30% 회복', '#ffe6bd'); sfx('stage'); G.shake = .6;
   }
 }
 function dropFuel(x, y, v) {
@@ -1917,7 +1919,7 @@ function endRun(won) {
   save.best.time = Math.max(save.best.time, G.t);
   writeSave();
   $('resTitle').textContent = won ? '세계가 빛을 되찾았다' : '불꽃이 꺼졌다…';
-  $('resStory').textContent = won ? 'L-8은 마지막 장작을 던져 넣었다. 어둠이 걷힌 땅 위로 아침이 온다.' : 'L-8은 잿더미 속에서 다시 일어난다. 더 강해져서 돌아오자.';
+  $('resStory').textContent = won ? 'L-8은 마지막 장작을 던져 넣었다. 사람을 흉내 내던 병기들이 빛 속에서 하나씩 멈춰 선다. 이제 이 땅을 걸어 다닐 것은 진짜 사람들뿐이다.' : 'L-8은 잿더미 속에서 다시 일어난다. 병기들은 오늘도 배웠다. L-8도 배워서 돌아가자.';
   const rows = [['도달 단계', won ? '5단계 정화 완료' : `${G.stage + 1}단계`], ['플레이 시간', fmt(G.t)], ['처치', G.kills], ['로봇 레벨', G.level], ['태운 연료', Math.floor(G.fuelIn)],
     ['파편: 처치', '+' + shK], ['파편: 단계', '+' + shS], ['파편: 시간', '+' + shT]];
   if (shB) rows.push(['파편: 어둠의 심장', '+' + shB]);
