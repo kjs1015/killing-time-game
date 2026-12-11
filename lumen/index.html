@@ -135,7 +135,7 @@
   <h1>루멘</h1>
   <p style="color:var(--or2);margin-top:8px;font:400 18px var(--hd);letter-spacing:3px">마지막 불꽃</p>
   <p class="story">세계는 어둠에 잠겼고, 남은 빛은 단 하나, <b>루멘</b>뿐이다.<br>
-    너는 정화용 거미 로봇 <b>L-8</b>. 어둠 속 자원과 괴물의 잔해를 모아 불꽃에 던져 넣어라.<br>
+    너는 정화용 거미 로봇 <b>L-8</b>. 어둠 속 자원과 기계 군단의 잔해를 모아 불꽃에 던져 넣어라.<br>
     불꽃이 충분히 오래 타오르면 어둠이 한 겹씩 걷힌다. 다섯 겹을 걷어내면 세계가 돌아온다.</p>
   <div class="shards"><span id="shardIco"></span>빛 파편 <b id="shardN">0</b></div>
   <p style="font-size:13px">L-8이 쓰러져 돌아올 때마다 파편으로 영구 강화할 수 있다.</p>
@@ -153,14 +153,14 @@
     <ul>
       <li><b>이동</b>: 화면 아무 곳이나 손가락으로 누른 채 끌면 그 자리에 조이스틱이 생긴다. (키보드: WASD / 방향키)</li>
       <li><b>공격</b>은 자동. 가장 가까운 적을 쏜다.</li>
-      <li><b>채굴</b>: 고사목·석탄·빛 결정 옆에 붙어 있으면 자동으로 캔다. 괴물이 떨군 주황 불씨도 자동으로 줍는다.</li>
+      <li><b>채굴</b>: 고사목·석탄·빛 결정 옆에 붙어 있으면 자동으로 캔다. 적이 떨군 주황 불씨도 자동으로 줍는다.</li>
       <li><b>연소</b>: 연료를 실은 채 코어 가까이 가면 자동으로 불꽃에 넣는다.</li>
       <li><b>정화</b>: 화력이 흰 기준선 위에 있는 동안 정화 게이지가 찬다. 기준 아래로 떨어지면 게이지가 천천히 줄어든다. 다 차면 다음 단계.</li>
       <li><b>패배</b>: 코어 체력이 0이 되면 끝. L-8은 쓰러져도 8초 뒤 코어 옆에서 다시 일어난다 (싣고 있던 연료는 떨어뜨린다).</li>
       <li><b>카드와 핫바</b>: 레벨이 오르면 카드 3장이 날아온다. 고른 카드는 아래 핫바에 쌓인다. 스킬 칸(오른쪽 큰 칸)을 누르면 스킬 발동. 1회용·3회용이라 다 쓰면 사라진다. (키보드: 1~4)</li>
       <li><b>일시정지</b>: 오른쪽 위 버튼. 앱을 벗어나도 자동으로 멈춘다.</li>
     </ul>
-    <p>괴물 17종: 그림자, 날쌘 그림자, 어둠박쥐, 흡광충(화력을 갉아먹음), 분열체, 분열 조각, 껍질충(단단함), 독침꾼, 폭발충, 망령(가끔 실체가 사라짐), 돌진 짐승, 치유 정령, 소환사, 연료 도둑(실은 연료를 훔쳐 달아남), 그림자 거미(거미줄로 느려지게 함), 공허 거인, 어둠의 심장. 단계가 오를수록 <b>핏빛·칠흑·빛 삼킨 변종</b>이 섞여 나온다.</p>
+    <p>어둠의 기계 군단 17종: 그림자 병사, 추적자, 제트 강하병, 흡광병(화력을 빼앗음), 결합체(부서지면 둘로 갈라짐), 잔해 병사, 방패병(단단함), 사격병, 자폭병, 은폐 요원(가끔 모습이 사라짐), 돌격병, 수리병, 지휘관(부하를 부름), 약탈자(실은 연료를 훔쳐 달아남), 포박병(줄을 쏴 느려지게 함), 공허 거인, 어둠의 심장. 단계가 오를수록 <b>핏빛·칠흑·빛 삼킨 변종</b>이 섞여 나온다.</p>
   </div>
   <div class="btns"><button class="main" id="helpBack">알겠다</button></div>
 </div>
@@ -291,23 +291,23 @@ const CLEAR_TXT = [
   '마지막 단계. 어둠의 심장이 다가온다.',
 ];
 
-// ═════════ 괴물 17종 + 변종 ═════════
+// ═════════ 적 17종 + 변종 ═════════
 const MON = {
-  shade:    { nm: '그림자',      r: 12, hp: 22,  sp: 58,  dmg: 6,  xp: 1,   fuel: 2,  tgt: 'core' },
-  wisp:     { nm: '날쌘 그림자', r: 9,  hp: 12,  sp: 118, dmg: 4,  xp: 1,   fuel: 1,  tgt: 'robot' },
-  bat:      { nm: '어둠박쥐',    r: 9,  hp: 14,  sp: 135, dmg: 4,  xp: 1,   fuel: 1,  tgt: 'near', fly: 1 },
-  eater:    { nm: '흡광충',      r: 11, hp: 30,  sp: 66,  dmg: 3,  xp: 2,   fuel: 2,  tgt: 'core', drain: 5 },
-  splitter: { nm: '분열체',      r: 17, hp: 45,  sp: 52,  dmg: 8,  xp: 2,   fuel: 3,  tgt: 'core', split: 1 },
-  mini:     { nm: '분열 조각',   r: 8,  hp: 12,  sp: 95,  dmg: 3,  xp: .5,  fuel: 1,  tgt: 'near' },
-  shell:    { nm: '껍질충',      r: 14, hp: 50,  sp: 48,  dmg: 9,  xp: 3,   fuel: 3,  tgt: 'core', armor: 6 },
-  spitter:  { nm: '독침꾼',      r: 13, hp: 28,  sp: 55,  dmg: 6,  xp: 3,   fuel: 2,  tgt: 'near', ranged: 240 },
-  bomber:   { nm: '폭발충',      r: 12, hp: 22,  sp: 92,  dmg: 30, xp: 2,   fuel: 2,  tgt: 'near', bomb: 1 },
-  ghost:    { nm: '망령',        r: 12, hp: 35,  sp: 75,  dmg: 7,  xp: 3,   fuel: 2,  tgt: 'core', ghost: 1 },
-  charger:  { nm: '돌진 짐승',   r: 15, hp: 60,  sp: 62,  dmg: 14, xp: 4,   fuel: 3,  tgt: 'robot', charge: 1 },
-  healer:   { nm: '치유 정령',   r: 12, hp: 40,  sp: 55,  dmg: 3,  xp: 5,   fuel: 2,  tgt: 'core', heal: 1 },
-  summoner: { nm: '소환사',      r: 16, hp: 90,  sp: 40,  dmg: 6,  xp: 8,   fuel: 5,  tgt: 'core', summon: 1 },
-  thief:    { nm: '연료 도둑',   r: 11, hp: 30,  sp: 125, dmg: 3,  xp: 4,   fuel: 3,  tgt: 'robot', thief: 1 },
-  webber:   { nm: '그림자 거미', r: 13, hp: 38,  sp: 70,  dmg: 5,  xp: 4,   fuel: 2,  tgt: 'robot', ranged: 260, web: 1 },
+  shade:    { nm: '그림자 병사',      r: 12, hp: 22,  sp: 58,  dmg: 6,  xp: 1,   fuel: 2,  tgt: 'core' },
+  wisp:     { nm: '추적자', r: 9,  hp: 12,  sp: 118, dmg: 4,  xp: 1,   fuel: 1,  tgt: 'robot' },
+  bat:      { nm: '제트 강하병',    r: 9,  hp: 14,  sp: 135, dmg: 4,  xp: 1,   fuel: 1,  tgt: 'near', fly: 1 },
+  eater:    { nm: '흡광병',      r: 11, hp: 30,  sp: 66,  dmg: 3,  xp: 2,   fuel: 2,  tgt: 'core', drain: 5 },
+  splitter: { nm: '결합체',      r: 17, hp: 45,  sp: 52,  dmg: 8,  xp: 2,   fuel: 3,  tgt: 'core', split: 1 },
+  mini:     { nm: '잔해 병사',   r: 8,  hp: 12,  sp: 95,  dmg: 3,  xp: .5,  fuel: 1,  tgt: 'near' },
+  shell:    { nm: '방패병',      r: 14, hp: 50,  sp: 48,  dmg: 9,  xp: 3,   fuel: 3,  tgt: 'core', armor: 6 },
+  spitter:  { nm: '사격병',      r: 13, hp: 28,  sp: 55,  dmg: 6,  xp: 3,   fuel: 2,  tgt: 'near', ranged: 240 },
+  bomber:   { nm: '자폭병',      r: 12, hp: 22,  sp: 92,  dmg: 30, xp: 2,   fuel: 2,  tgt: 'near', bomb: 1 },
+  ghost:    { nm: '은폐 요원',        r: 12, hp: 35,  sp: 75,  dmg: 7,  xp: 3,   fuel: 2,  tgt: 'core', ghost: 1 },
+  charger:  { nm: '돌격병',   r: 15, hp: 60,  sp: 62,  dmg: 14, xp: 4,   fuel: 3,  tgt: 'robot', charge: 1 },
+  healer:   { nm: '수리병',   r: 12, hp: 40,  sp: 55,  dmg: 3,  xp: 5,   fuel: 2,  tgt: 'core', heal: 1 },
+  summoner: { nm: '지휘관',      r: 16, hp: 90,  sp: 40,  dmg: 6,  xp: 8,   fuel: 5,  tgt: 'core', summon: 1 },
+  thief:    { nm: '약탈자',   r: 11, hp: 30,  sp: 125, dmg: 3,  xp: 4,   fuel: 3,  tgt: 'robot', thief: 1 },
+  webber:   { nm: '포박병', r: 13, hp: 38,  sp: 70,  dmg: 5,  xp: 4,   fuel: 2,  tgt: 'robot', ranged: 260, web: 1 },
   giant:    { nm: '공허 거인',   r: 30, hp: 400, sp: 34,  dmg: 22, xp: 15,  fuel: 14, tgt: 'core', heavy: 1 },
   boss:     { nm: '어둠의 심장', r: 64, hp: 22000, sp: 26, dmg: 45, xp: 100, fuel: 80, tgt: 'core', boss: 1, heavy: 1 },
 };
@@ -438,187 +438,180 @@ function blobPath(g, r, f) {
   }
   g.closePath();
 }
-// 각 괴물: frames(애니메이션 장수), size(캔버스 크기 = r × size), face(진행 방향으로 회전), eyes([x, y, 크기] × r)
+// 적은 어둠의 기계 군단: 위에서 내려다본 사람형 병기. 모두 오른쪽(+x)을 바라보게 그린다.
+// frames(걸음 장수), size(캔버스 크기 = r × size), face(진행 방향으로 회전), eyes([x, y, 크기] × r, 빨간 눈/바이저)
+function limb(g, t, x0, y0, x1, y1, w) {
+  g.lineCap = 'round';
+  g.strokeStyle = t.lo; g.lineWidth = w; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+  g.strokeStyle = t.mid; g.lineWidth = w * .62; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+}
+function humanoid(g, r, f, t, o = {}) {
+  const p = f / (o.frames || 4) * TAU, sw = Math.cos(p), st = (o.stride ?? .42) * r, sh = o.wide || 1, fs = o.fist || 1;
+  if (!o.noLegs) { // 발 (걸음에 맞춰 앞뒤로)
+    g.fillStyle = t.lo;
+    for (const sd of [-1, 1]) { g.beginPath(); g.ellipse(sd * sw * st + r * .08, sd * r * .3 * sh, r * .27, r * .14 * sh, 0, 0, TAU); g.fill(); }
+  }
+  if (o.arms !== false) for (const sd of [-1, 1]) { // 팔 (발과 반대로 흔든다)
+    const [hx, hy] = o.hand ? o.hand(sd, sw) : [-sd * sw * r * .45 + r * .05, sd * r * .9 * sh];
+    const sx = 0, sy = sd * r * .66 * sh;
+    limb(g, t, sx, sy, hx, hy, r * .3 * sh);
+    g.beginPath(); g.arc(hx, hy, r * .15 * sh * fs, 0, TAU); g.fillStyle = gfill(g, r * .15 * fs, t, hx, hy); g.fill(); rim(g, .7);
+  }
+  if (o.pack) o.pack(g);
+  // 몸통과 어깨 장갑
+  g.beginPath(); g.ellipse(-r * .05, 0, r * .48, r * .78 * sh, 0, 0, TAU); g.fillStyle = gfill(g, r * .8 * sh, t); g.fill(); rim(g);
+  for (const sd of [-1, 1]) {
+    g.beginPath(); g.ellipse(-r * .02, sd * r * .62 * sh, r * .3, r * .25 * sh, 0, 0, TAU);
+    g.fillStyle = gfill(g, r * .3 * sh, t, 0, sd * r * .62 * sh); g.fill(); rim(g, .8);
+    g.strokeStyle = 'rgba(0,0,0,.7)'; g.lineWidth = .8; g.beginPath(); g.moveTo(-r * .2, sd * r * .62 * sh); g.lineTo(r * .18, sd * r * .62 * sh); g.stroke();
+  }
+  g.strokeStyle = 'rgba(0,0,0,.75)'; g.lineWidth = .9; g.beginPath(); g.moveTo(-r * .48, 0); g.lineTo(-r * .05, 0); g.stroke(); // 등판 이음선
+  g.fillStyle = 'rgba(255,40,25,.75)'; g.fillRect(-r * .4, -r * .2, r * .07, r * .07); g.fillRect(-r * .4, r * .13, r * .07, r * .07); // 등 상태등
+  if (!o.noHead) { // 머리 + 검은 바이저
+    const hx = r * (o.headX ?? .2), hr = r * (o.headR ?? .34);
+    g.beginPath(); g.arc(hx, 0, hr, 0, TAU); g.fillStyle = gfill(g, hr, t, hx, 0); g.fill(); rim(g);
+    g.beginPath(); g.arc(hx, 0, hr * .78, -.95, .95); g.lineWidth = hr * .42; g.strokeStyle = '#000'; g.stroke();
+  }
+}
+function cape(g, r, f, t, len, wide) { // 뒤로 흩날리는 망토
+  const w = Math.sin(f * 1.57) * r * .12;
+  g.beginPath(); g.moveTo(r * .05, -r * .7 * wide);
+  g.quadraticCurveTo(-r * .6, -r * 1.0 * wide, -r * len, -r * .75 * wide + w);
+  for (let i = 1; i <= 5; i++) { const y = -r * .75 * wide + i * (r * 1.5 * wide / 5); g.lineTo(-r * len + (i % 2 ? r * .25 : 0) + w * (i % 2 ? 1 : -1), y); }
+  g.quadraticCurveTo(-r * .6, r * 1.0 * wide, r * .05, r * .7 * wide); g.closePath();
+  const gr = g.createLinearGradient(0, 0, -r * len, 0); gr.addColorStop(0, t.mid); gr.addColorStop(1, t.lo);
+  g.fillStyle = gr; g.fill(); rim(g, .8);
+}
+const ART_K = 1.2; // 그림만 키운다 (충돌 크기는 그대로)
+const EYE2 = [[.46, -.11, .13], [.46, .11, .13]];
 const ART = {
-  shade: { frames: 4, fps: 6, size: 3.3, eyes: [[-.3, -.2, .24], [.3, -.2, .24]], draw(g, r, f, t) {
-    for (let i = 0; i < 4; i++) { // 아래로 늘어진 촉수
-      const x = (i - 1.5) * r * .45, w = Math.sin(f * 1.57 + i * 1.7) * r * .18;
-      g.strokeStyle = t.lo; g.lineWidth = r * .22; g.lineCap = 'round';
-      g.beginPath(); g.moveTo(x, r * .6); g.quadraticCurveTo(x + w, r * 1.05, x - w * .6, r * 1.4); g.stroke();
+  shade: { frames: 4, fps: 6, size: 3.4, face: 1, eyes: EYE2, draw(g, r, f, t) { humanoid(g, r, f, t); } },
+  wisp: { frames: 4, fps: 11, size: 3.8, face: 1, eyes: [[.6, 0, .17]], draw(g, r, f, t) {
+    g.strokeStyle = 'rgba(190,25,15,.6)'; g.lineWidth = r * .14; g.lineCap = 'round'; // 목에 감긴 붉은 천
+    const w = Math.sin(f * 1.57) * r * .25;
+    g.beginPath(); g.moveTo(r * .1, 0); g.quadraticCurveTo(-r * .8, w, -r * 1.6, -w); g.stroke();
+    humanoid(g, r, f, t, { stride: .62, headX: .32, headR: .32 });
+  } },
+  bat: { frames: 4, fps: 8, size: 3.6, face: 1, eyes: EYE2, draw(g, r, f, t) {
+    humanoid(g, r, f, t, { stride: 0, hand: sd => [-r * .15, sd * r * 1.3], pack(g) { // 제트팩
+      for (const sd of [-1, 1]) {
+        g.beginPath(); g.ellipse(-r * .7, sd * r * .3, r * .32, r * .17, 0, 0, TAU); g.fillStyle = gfill(g, r * .3, t, -r * .7, sd * r * .3); g.fill(); rim(g, .7);
+        g.beginPath(); g.arc(-r * 1.0, sd * r * .3, r * .12, 0, TAU); g.fillStyle = '#240605'; g.fill();
+      }
+    } });
+    g.fillStyle = t.lo; // 팔에 붙은 활강 날개
+    for (const sd of [-1, 1]) { g.beginPath(); g.moveTo(r * .05, sd * r * .7); g.lineTo(-r * .15, sd * r * 1.35); g.lineTo(-r * .55, sd * r * .75); g.closePath(); g.fill(); rim(g, .6); }
+  } },
+  eater: { frames: 4, fps: 6, size: 3.9, face: 1, eyes: EYE2, draw(g, r, f, t) {
+    humanoid(g, r, f, t, { hand: sd => [r * .7, sd * r * .25], pack(g) { // 빛을 빨아들이는 탱크
+      g.beginPath(); g.ellipse(-r * .72, 0, r * .42, r * .56, 0, 0, TAU); g.fillStyle = gfill(g, r * .55, t, -r * .72, 0); g.fill(); rim(g);
+      g.beginPath(); g.ellipse(-r * .85, 0, r * .14, r * .3, 0, 0, TAU); g.fillStyle = 'rgba(255,45,20,.6)'; g.fill();
+      g.strokeStyle = 'rgba(0,0,0,.7)'; g.lineWidth = 1; for (const y of [-.3, .3]) { g.beginPath(); g.moveTo(-r * 1.1, y * r); g.lineTo(-r * .35, y * r); g.stroke(); }
+    } });
+    g.strokeStyle = t.lo; g.lineWidth = r * .11; g.lineCap = 'round'; // 호스와 흡입구
+    g.beginPath(); g.moveTo(-r * .45, r * .45); g.quadraticCurveTo(r * .2, r * .8, r * .78, r * .05); g.stroke();
+    g.fillStyle = t.mid; g.fillRect(r * .72, -r * .14, r * .45, r * .28);
+    g.fillStyle = '#1a0504'; g.fillRect(r * 1.1, -r * .16, r * .1, r * .32);
+  } },
+  splitter: { frames: 4, fps: 5, size: 3.2, face: 1, eyes: [[.45, -.45, .1], [.45, -.31, .1], [.45, .31, .1], [.45, .45, .1]], draw(g, r, f, t) {
+    humanoid(g, r, f, t, { wide: 1.3, noHead: true, fist: 1.2 });
+    for (const sd of [-1, 1]) { // 머리 둘
+      const hy = sd * r * .38, hr = r * .27;
+      g.beginPath(); g.arc(r * .2, hy, hr, 0, TAU); g.fillStyle = gfill(g, hr, t, r * .2, hy); g.fill(); rim(g);
+      g.beginPath(); g.arc(r * .2, hy, hr * .78, -.95, .95); g.lineWidth = hr * .42; g.strokeStyle = '#000'; g.stroke();
     }
-    blobPath(g, r, f); g.fillStyle = gfill(g, r, t); g.fill(); rim(g);
-    g.beginPath(); g.ellipse(0, r * .3, r * .42, r * .17, 0, 0, TAU); g.fillStyle = '#000'; g.fill();
-    g.fillStyle = 'rgba(140,10,8,.55)'; g.beginPath(); g.ellipse(0, r * .34, r * .26, r * .07, 0, 0, TAU); g.fill();
-    g.fillStyle = 'rgba(215,205,195,.55)';
-    for (let i = 0; i < 5; i++) { const x = (i - 2) * r * .16; g.beginPath(); g.moveTo(x - r * .06, r * .16); g.lineTo(x + r * .06, r * .16); g.lineTo(x, r * .29); g.fill(); }
-    g.fillStyle = 'rgba(0,0,0,.4)';
-    for (let i = 0; i < 3; i++) { g.beginPath(); g.arc((i - 1) * r * .5, r * 1.2 + Math.sin(f * 1.57 + i) * r * .08, r * .2, 0, TAU); g.fill(); }
+    g.strokeStyle = 'rgba(255,60,35,.6)'; g.lineWidth = 1.4; g.beginPath(); // 붙은 자리의 붉은 균열
+    g.moveTo(-r * .5, 0); g.lineTo(-r * .2, r * .06); g.lineTo(r * .05, -r * .05); g.lineTo(r * .35, r * .04); g.stroke();
   } },
-  wisp: { frames: 4, fps: 10, size: 5.2, face: 1, eyes: [[.6, -.26, .2], [.6, .26, .2]], draw(g, r, f, t) {
-    const w = Math.sin(f * 1.57) * r * .35;
-    g.beginPath(); g.moveTo(r * 1.1, 0);
-    g.bezierCurveTo(r * 1.1, -r * .95, -r * .2, -r * .95, -r * .6, -r * .4);
-    g.quadraticCurveTo(-r * 1.6, -r * .1 + w * .5, -r * 2.3, w);
-    g.quadraticCurveTo(-r * 1.6, r * .15 + w * .5, -r * .6, r * .4);
-    g.bezierCurveTo(-r * .2, r * .95, r * 1.1, r * .95, r * 1.1, 0); g.closePath();
-    g.fillStyle = gfill(g, r, t, r * .3, 0); g.fill(); rim(g);
+  mini: { frames: 4, fps: 9, size: 3.4, face: 1, eyes: [[.46, 0, .15]], draw(g, r, f, t) {
+    g.strokeStyle = '#1a1a1a'; g.lineWidth = 1; // 끊어진 전선
+    for (const y of [-.3, 0, .3]) { g.beginPath(); g.moveTo(-r * .4, y * r); g.quadraticCurveTo(-r * .8, y * r * 1.6, -r * 1.05, y * r * .8); g.stroke(); }
+    g.fillStyle = 'rgba(255,90,30,.8)'; g.fillRect(-r * 1.08, -r * .05, r * .1, r * .1);
+    humanoid(g, r, f, t, { noLegs: true, hand: (sd, sw) => [r * (.65 + .35 * sw * sd), sd * r * .62] }); // 팔로 기어온다
   } },
-  bat: { frames: 4, fps: 14, size: 5.2, face: 1, eyes: [[.62, -.18, .17], [.62, .18, .17]], draw(g, r, f, t) {
-    const s = [1, .72, .38, .72][f];
-    for (const sd of [-1, 1]) {
-      g.beginPath(); g.moveTo(r * .3, sd * r * .25);
-      g.lineTo(r * .1, sd * r * 2.3 * s); g.quadraticCurveTo(-r * .25, sd * r * 1.7 * s, -r * .45, sd * r * 2.0 * s);
-      g.quadraticCurveTo(-r * .6, sd * r * 1.3 * s, -r * .95, sd * r * 1.5 * s); g.quadraticCurveTo(-r * .7, sd * r * .8 * s, -r * .5, sd * r * .2); g.closePath();
-      g.fillStyle = gfill(g, r * 2, t, 0, sd * r); g.fill(); rim(g, .8);
-      g.strokeStyle = 'rgba(255,230,210,.08)'; g.lineWidth = 1; g.beginPath();
-      g.moveTo(r * .2, sd * r * .25); g.lineTo(r * .1, sd * r * 2.3 * s); g.moveTo(r * .1, sd * r * .4); g.lineTo(-r * .45, sd * r * 2 * s); g.stroke();
-    }
-    g.beginPath(); g.ellipse(0, 0, r * .85, r * .55, 0, 0, TAU); g.fillStyle = gfill(g, r * .8, t); g.fill(); rim(g);
-    g.fillStyle = t.mid;
-    for (const sd of [-1, 1]) { g.beginPath(); g.moveTo(r * .55, sd * r * .12); g.lineTo(r * 1.08, sd * r * .42); g.lineTo(r * .5, sd * r * .42); g.fill(); }
+  shell: { frames: 4, fps: 5, size: 3.3, face: 1, eyes: [[1.02, -.1, .1], [1.02, .1, .1]], draw(g, r, f, t) {
+    humanoid(g, r, f, t, { hand: sd => [r * .6, sd * r * .4] });
+    g.beginPath(); g.arc(-r * .25, 0, r * 1.3, -.95, .95); g.arc(-r * .25, 0, r * 1.02, .95, -.95, true); g.closePath(); // 방패
+    g.fillStyle = gfill(g, r * 1.2, t, r * .6, 0); g.fill(); rim(g, 1.2);
+    g.strokeStyle = 'rgba(255,240,225,.1)'; g.lineWidth = 1; g.beginPath(); g.arc(-r * .25, 0, r * 1.17, -.8, .8); g.stroke();
+    g.fillStyle = '#000'; g.fillRect(r * .9, -r * .2, r * .16, r * .4);
   } },
-  eater: { frames: 4, fps: 6, size: 6.4, face: 1, eyes: [[.25, -.66, .16], [.25, .66, .16]], draw(g, r, f, t) {
-    g.strokeStyle = '#050505'; g.lineWidth = r * .1; g.lineCap = 'round';
-    for (let i = 0; i < 4; i++) for (const sd of [-1, 1]) {
-      const x = -i * r * .75, rr = r * (1 - i * .17), sw = Math.sin(f * 1.57 + i * 1.4 + sd) * r * .18;
-      g.beginPath(); g.moveTo(x, sd * rr * .6); g.lineTo(x - r * .1 + sw, sd * rr * 1.3); g.lineTo(x - r * .35 + sw, sd * rr * 1.45); g.stroke();
-    }
-    g.strokeStyle = t.hi; g.lineWidth = r * .15;
-    for (const sd of [-1, 1]) { g.beginPath(); g.moveTo(r * .7, sd * r * .4); g.quadraticCurveTo(r * 1.35, sd * r * .55, r * 1.3, sd * r * .05); g.stroke(); }
-    for (let i = 3; i >= 0; i--) {
-      const x = -i * r * .75, y = Math.sin(f * 1.57 + i * 1.2) * r * .18, rr = r * (1 - i * .17);
-      g.beginPath(); g.arc(x, y, rr, 0, TAU); g.fillStyle = gfill(g, rr, t, x, y); g.fill(); rim(g);
-      if (i > 0) { g.strokeStyle = 'rgba(0,0,0,.6)'; g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, rr * .78, -1, 1); g.stroke(); }
-    }
-    g.beginPath(); g.arc(r * .55, 0, r * .4, 0, TAU); g.fillStyle = '#1a0504'; g.fill();
-    g.strokeStyle = '#5a1d16'; g.lineWidth = 1;
-    for (let k = 0; k < 7; k++) { const a = k / 7 * TAU; g.beginPath(); g.moveTo(r * .55 + Math.cos(a) * r * .4, Math.sin(a) * r * .4); g.lineTo(r * .55 + Math.cos(a) * r * .18, Math.sin(a) * r * .18); g.stroke(); }
+  spitter: { frames: 4, fps: 5, size: 3.6, face: 1, eyes: [[.44, -.15, .12], [.46, .06, .12]], draw(g, r, f, t) {
+    humanoid(g, r, f, t, { stride: .3, hand: sd => sd < 0 ? [r * .8, -r * .1] : [r * .35, r * .18] });
+    g.fillStyle = '#0a0a0a'; g.fillRect(r * .2, -r * .14, r * 1.4, r * .2); // 소총
+    g.fillStyle = t.mid; g.fillRect(r * .45, -r * .27, r * .4, r * .12);
+    g.fillStyle = 'rgba(255,40,25,.85)'; g.fillRect(r * 1.55, -r * .12, r * .08, r * .16);
   } },
-  splitter: { frames: 4, fps: 5, size: 3.4, eyes: [[-.45, -.18, .18], [.45, -.18, .18], [0, -.42, .13]], draw(g, r, f, t) {
-    const b = Math.sin(f * 1.57) * r * .05;
-    for (const sd of [-1, 1]) { g.beginPath(); g.arc(sd * r * .38, b * sd, r * .78, 0, TAU); g.fillStyle = gfill(g, r * .8, t, sd * r * .38, 0); g.fill(); rim(g); }
-    g.strokeStyle = 'rgba(255,70,40,.5)'; g.lineWidth = 1.4; g.beginPath();
-    g.moveTo(0, -r * .75); g.lineTo(r * .08, -r * .3); g.lineTo(-r * .07, r * .1); g.lineTo(r * .05, r * .7); g.stroke();
+  bomber: { frames: 4, fps: 8, size: 3.2, face: 1, eyes: EYE2, draw(g, r, f, t) {
+    humanoid(g, r, f, t, { stride: .5, hand: (sd, sw) => [r * (.75 + .1 * sw * sd), sd * r * .55] });
+    g.beginPath(); g.arc(-r * .08, 0, r * .3, 0, TAU); g.fillStyle = '#2a0c03'; g.fill(); // 가슴의 불안정한 동력로
+    g.strokeStyle = 'rgba(255,120,30,.9)'; g.lineWidth = 1.2; g.beginPath();
+    for (let i = 0; i < 5; i++) { const a = i / 5 * TAU + .3; g.moveTo(-r * .08, 0); g.lineTo(-r * .08 + Math.cos(a) * r * .55, Math.sin(a) * r * .55); }
+    g.stroke();
   } },
-  mini: { frames: 4, fps: 8, size: 3.3, eyes: [[-.3, -.15, .26], [.3, -.15, .26]], draw(g, r, f, t) { ART.shade.draw(g, r, f, t); } },
-  shell: { frames: 1, fps: 0, size: 2.9, eyes: [[-.22, .55, .15], [.22, .55, .15]], draw(g, r, f, t) {
-    g.fillStyle = t.lo;
-    for (let i = 0; i < 10; i++) { const a = i / 10 * TAU; g.beginPath(); g.moveTo(Math.cos(a - .15) * r * .95, Math.sin(a - .15) * r * .95); g.lineTo(Math.cos(a) * r * 1.3, Math.sin(a) * r * 1.3); g.lineTo(Math.cos(a + .15) * r * .95, Math.sin(a + .15) * r * .95); g.fill(); }
-    g.beginPath(); g.arc(0, 0, r, 0, TAU); g.fillStyle = gfill(g, r, t); g.fill(); rim(g, 1.2);
-    g.strokeStyle = 'rgba(255,240,225,.11)'; g.lineWidth = 1.2;
-    for (const k of [.68, .38]) { g.beginPath(); g.arc(0, 0, r * k, 0, TAU); g.stroke(); }
-    for (let i = 0; i < 6; i++) { const a = i / 6 * TAU + .5; g.beginPath(); g.moveTo(Math.cos(a) * r * .38, Math.sin(a) * r * .38); g.lineTo(Math.cos(a) * r * .98, Math.sin(a) * r * .98); g.stroke(); }
+  ghost: { frames: 4, fps: 5, size: 3.6, face: 1, eyes: [[.5, -.1, .12], [.5, .1, .12]], draw(g, r, f, t) {
+    cape(g, r, f, t, 1.5, 1);
+    humanoid(g, r, f, t, { arms: false, noLegs: true, headR: .4, headX: .15 }); // 두건을 쓴 은폐 요원
+    g.beginPath(); g.arc(r * .15, 0, r * .4, 0, TAU); g.lineWidth = 1.5; g.strokeStyle = t.lo; g.stroke();
   } },
-  spitter: { frames: 4, fps: 4, size: 3.6, face: 1, eyes: [[.2, -.42, .15], [.2, .42, .15]], draw(g, r, f, t) {
-    const p = 1 + Math.sin(f * 1.57) * .06;
-    g.strokeStyle = '#050505'; g.lineWidth = r * .11; g.lineCap = 'round';
-    for (let i = 0; i < 3; i++) for (const sd of [-1, 1]) {
-      const x = r * (.4 - i * .45), sw = Math.sin(f * 1.57 + i * 2 + (sd > 0 ? 1.5 : 0)) * r * .2;
-      g.beginPath(); g.moveTo(x, sd * r * .6); g.lineTo(x + r * .15 + sw, sd * r * 1.15); g.lineTo(x - r * .1 + sw, sd * r * 1.4); g.stroke();
-    }
-    for (const sd of [-1, 1]) { g.beginPath(); g.arc(-r * .7, sd * r * .55, r * .45 * p, 0, TAU); g.fillStyle = gfill(g, r * .45, t, -r * .7, sd * r * .55); g.fill(); rim(g); }
-    g.beginPath(); g.ellipse(0, 0, r, r * .85, 0, 0, TAU); g.fillStyle = gfill(g, r, t); g.fill(); rim(g);
-    g.beginPath(); g.moveTo(r * .6, -r * .32); g.lineTo(r * 1.45, -r * .22); g.lineTo(r * 1.45, r * .22); g.lineTo(r * .6, r * .32); g.closePath(); g.fillStyle = t.mid; g.fill(); rim(g);
-    g.beginPath(); g.ellipse(r * 1.45, 0, r * .1, r * .22, 0, 0, TAU); g.fillStyle = '#3a0905'; g.fill();
-    for (const sd of [-1, 1]) { const gr = g.createRadialGradient(-r * .7, sd * r * .55, 0, -r * .7, sd * r * .55, r * .4); gr.addColorStop(0, 'rgba(170,25,15,.55)'); gr.addColorStop(1, 'rgba(170,25,15,0)'); g.fillStyle = gr; g.beginPath(); g.arc(-r * .7, sd * r * .55, r * .4, 0, TAU); g.fill(); }
+  charger: { frames: 4, fps: 8, size: 3.4, face: 1, eyes: [[.58, -.08, .1], [.58, .08, .1]], draw(g, r, f, t) {
+    humanoid(g, r, f, t, { wide: 1.3, headX: .36, headR: .27, fist: 1.5, stride: .5, hand: (sd, sw) => [r * (.75 + .12 * sw * sd), sd * r * .7] });
+    g.fillStyle = t.hi; // 어깨 뿔
+    for (const sd of [-1, 1]) { g.beginPath(); g.moveTo(r * .1, sd * r * .72); g.lineTo(-r * .45, sd * r * 1.25); g.lineTo(-r * .25, sd * r * .72); g.closePath(); g.fill(); rim(g, .7); }
   } },
-  bomber: { frames: 1, fps: 0, size: 2.7, eyes: [[-.3, -.32, .18], [.3, -.32, .18]], draw(g, r, f, t) {
-    g.beginPath(); for (let i = 0; i <= 20; i++) { const a = i / 20 * TAU, rr = r * (1 + (i % 2 ? .06 : -.02)); g.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); }
-    g.closePath(); g.fillStyle = gfill(g, r, t); g.fill(); rim(g);
-    g.strokeStyle = 'rgba(255,110,30,.8)'; g.lineWidth = 1.3; g.beginPath();
-    g.moveTo(-r * .5, r * .1); g.lineTo(-r * .15, r * .35); g.lineTo(r * .1, r * .15); g.lineTo(r * .5, r * .45);
-    g.moveTo(-r * .1, r * .35); g.lineTo(-r * .05, r * .75); g.moveTo(r * .1, r * .15); g.lineTo(r * .3, -r * .1); g.stroke();
-  } },
-  ghost: { frames: 4, fps: 5, size: 3.4, eyes: [[-.2, -.2, .16], [.2, -.2, .16]], draw(g, r, f, t) {
-    g.beginPath(); g.moveTo(-r * .95, 0); g.arc(0, 0, r * .95, Math.PI, 0);
-    const n = 5; for (let i = 0; i <= n; i++) { const x = r * .95 - i * (r * 1.9 / n), y = r * 1.25 + (i % 2 ? -.3 : 0) * r + Math.sin(f * 1.57 + i) * r * .12; g.lineTo(x, y); }
-    g.closePath();
-    const gr = g.createLinearGradient(0, -r, 0, r * 1.4); gr.addColorStop(0, t.hi); gr.addColorStop(.5, t.mid); gr.addColorStop(1, 'rgba(0,0,0,0)');
-    g.fillStyle = gr; g.fill();
-    g.beginPath(); g.ellipse(0, -r * .15, r * .55, r * .48, 0, 0, TAU); g.fillStyle = 'rgba(0,0,0,.88)'; g.fill();
-  } },
-  charger: { frames: 4, fps: 8, size: 4.4, face: 1, eyes: [[1.15, -.22, .13], [1.15, .22, .13]], draw(g, r, f, t) {
-    g.strokeStyle = t.lo; g.lineWidth = r * .22; g.lineCap = 'round';
-    const st = [0, 1, 0, -1][f] * r * .25;
-    for (const [x, sd, ph] of [[r * .45, -1, 1], [r * .45, 1, -1], [-r * .55, -1, -1], [-r * .55, 1, 1]]) { g.beginPath(); g.moveTo(x, sd * r * .5); g.lineTo(x + st * ph, sd * r * 1.05); g.stroke(); }
-    g.beginPath(); g.ellipse(-r * .1, 0, r * 1.15, r * .8, 0, 0, TAU); g.fillStyle = gfill(g, r * 1.1, t); g.fill(); rim(g);
-    g.beginPath(); g.ellipse(r * .95, 0, r * .5, r * .45, 0, 0, TAU); g.fillStyle = gfill(g, r * .5, t, r * .95, 0); g.fill(); rim(g);
-    g.strokeStyle = '#6e655c'; g.lineWidth = r * .16;
-    for (const sd of [-1, 1]) { g.beginPath(); g.moveTo(r * 1.05, sd * r * .35); g.quadraticCurveTo(r * 1.4, sd * r * .9, r * 1.85, sd * r * .45); g.stroke(); }
-    g.fillStyle = t.lo;
-    for (let i = 0; i < 5; i++) { const x = r * (.4 - i * .32); g.beginPath(); g.moveTo(x + r * .12, -r * .14); g.lineTo(x - r * .32, 0); g.lineTo(x + r * .12, r * .14); g.closePath(); g.fill(); g.strokeStyle = 'rgba(255,236,220,.12)'; g.lineWidth = .8; g.stroke(); }
-  } },
-  healer: { frames: 4, fps: 4, size: 3.5, eyes: [[0, 0, .34]], draw(g, r, f, t) {
+  healer: { frames: 4, fps: 5, size: 3.6, face: 1, eyes: [[.46, 0, .2]], draw(g, r, f, t) {
     g.strokeStyle = 'rgba(255,90,70,.25)'; g.lineWidth = 1.5; g.setLineDash([3, 4]); g.beginPath(); g.arc(0, 0, r * 1.45, 0, TAU); g.stroke(); g.setLineDash([]);
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 3; i++) { // 주위를 도는 수리 나노봇
       const a = i / 3 * TAU + f * .52, x = Math.cos(a) * r * 1.45, y = Math.sin(a) * r * 1.45;
-      g.beginPath(); g.moveTo(x, y - r * .22); g.lineTo(x + r * .15, y); g.lineTo(x, y + r * .22); g.lineTo(x - r * .15, y); g.closePath(); g.fillStyle = t.hi; g.fill();
+      g.beginPath(); g.moveTo(x, y - r * .2); g.lineTo(x + r * .14, y); g.lineTo(x, y + r * .2); g.lineTo(x - r * .14, y); g.closePath(); g.fillStyle = t.hi; g.fill();
     }
-    g.beginPath(); g.arc(0, 0, r * .85, 0, TAU); g.fillStyle = gfill(g, r * .85, t); g.fill(); rim(g);
-    g.beginPath(); g.arc(0, 0, r * .42, 0, TAU); g.fillStyle = '#000'; g.fill();
+    humanoid(g, r, f, t, { hand: (sd, sw) => sd < 0 ? [r * .8, -r * .25] : [-sw * r * .45, r * .9], pack(g) {
+      g.strokeStyle = t.hi; g.lineWidth = 1.2; g.beginPath(); g.moveTo(-r * .5, -r * .3); g.lineTo(-r * 1.0, -r * .5); g.stroke(); // 안테나
+      g.fillStyle = 'rgba(255,50,30,.8)'; g.fillRect(-r * 1.05, -r * .55, r * .1, r * .1);
+    } });
+    g.fillStyle = '#1a0504'; g.fillRect(r * .8, -r * .32, r * .3, r * .14);
   } },
-  summoner: { frames: 4, fps: 4, size: 3.4, eyes: [[-.17, -.55, .13], [.17, -.55, .13]], draw(g, r, f, t) {
-    const sw = Math.sin(f * 1.57) * r * .08;
-    g.beginPath(); g.moveTo(0, -r * 1.35); g.quadraticCurveTo(r * .85, -r * 1.1, r * .8, -r * .2); g.quadraticCurveTo(r * 1.15, r * .8, r * 1.0, r * 1.25 + sw);
-    g.lineTo(-r * 1.0, r * 1.25 - sw); g.quadraticCurveTo(-r * 1.15, r * .8, -r * .8, -r * .2); g.quadraticCurveTo(-r * .85, -r * 1.1, 0, -r * 1.35); g.closePath();
-    const gr = g.createLinearGradient(0, -r * 1.3, 0, r * 1.3); gr.addColorStop(0, t.hi); gr.addColorStop(.6, t.mid); gr.addColorStop(1, t.lo);
-    g.fillStyle = gr; g.fill(); rim(g);
-    g.beginPath(); g.ellipse(0, -r * .55, r * .45, r * .4, 0, 0, TAU); g.fillStyle = '#000'; g.fill();
-    g.strokeStyle = 'rgba(255,236,220,.08)'; g.beginPath(); g.moveTo(0, -r * .1); g.lineTo(0, r * 1.2); g.stroke();
-    for (const sd of [-1, 1]) {
-      const hx = sd * r * 1.35, hy = r * .15 + Math.sin(f * 1.57 + sd) * r * .12;
-      g.beginPath(); g.arc(hx, hy, r * .2, 0, TAU); g.fillStyle = t.mid; g.fill(); rim(g, .8);
-      g.strokeStyle = t.hi; g.lineWidth = r * .07; g.lineCap = 'round';
-      for (let k = -1; k <= 1; k++) { g.beginPath(); g.moveTo(hx, hy - r * .1); g.quadraticCurveTo(hx + sd * r * .1 + k * r * .12, hy - r * .4, hx + k * r * .2, hy - r * .55); g.stroke(); }
+  summoner: { frames: 4, fps: 4, size: 3.4, face: 1, eyes: EYE2, draw(g, r, f, t) {
+    cape(g, r, f, t, 1.55, 1.1);
+    humanoid(g, r, f, t, { stride: .25, hand: (sd, sw) => [r * (.4 + .08 * sw), sd * r * 1.15] }); // 양팔을 벌려 부하를 부른다
+    g.fillStyle = t.hi; // 지휘관 관
+    for (const y of [-.22, 0, .22]) { g.beginPath(); g.moveTo(r * .05, y * r - r * .06); g.lineTo(-r * .32, y * r * 1.4); g.lineTo(r * .05, y * r + r * .06); g.closePath(); g.fill(); }
+    for (const sd of [-1, 1]) { const hy = sd * r * 1.15; g.beginPath(); g.arc(r * .4, hy, r * .1, 0, TAU); g.fillStyle = 'rgba(255,40,25,.8)'; g.fill(); }
+  } },
+  thief: { frames: 4, fps: 11, size: 3.6, face: 1, eyes: [[.56, -.1, .12], [.56, .1, .12]], draw(g, r, f, t) {
+    humanoid(g, r, f, t, { stride: .55, headX: .3, headR: .32, pack(g) { // 약탈한 연료 자루
+      g.beginPath(); g.arc(-r * .8, 0, r * .6, 0, TAU); g.fillStyle = '#28221d'; g.fill(); g.strokeStyle = 'rgba(255,236,220,.12)'; g.lineWidth = 1; g.stroke();
+      g.strokeStyle = '#4a3f36'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(-r * .35, -r * .3); g.lineTo(-r * .25, 0); g.lineTo(-r * .35, r * .3); g.stroke();
+    } });
+  } },
+  webber: { frames: 4, fps: 7, size: 3.6, face: 1, eyes: [[.44, -.16, .12], [.46, .05, .12]], draw(g, r, f, t) {
+    humanoid(g, r, f, t, { hand: (sd, sw) => sd > 0 ? [r * .55, r * .55] : [-sw * r * .45, -r * .9], pack(g) { // 등에 감은 포박 줄
+      g.strokeStyle = '#8a837b'; g.lineWidth = 1; for (const k of [.28, .2]) { g.beginPath(); g.arc(-r * .62, -r * .32, r * k, 0, TAU); g.stroke(); }
+    } });
+    g.fillStyle = '#0b0b0b'; g.fillRect(-r * .35, r * .48, r * 1.6, r * .3); // 어깨 위 포박포
+    g.strokeStyle = 'rgba(255,236,220,.12)'; g.lineWidth = .8; g.strokeRect(-r * .35, r * .48, r * 1.6, r * .3);
+    g.strokeStyle = 'rgba(255,40,25,.8)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(r * 1.25, r * .5); g.lineTo(r * 1.25, r * .76); g.stroke();
+  } },
+  giant: { frames: 4, fps: 3, size: 3.3, face: 1, eyes: [[.5, -.07, .08], [.5, .07, .08]], draw(g, r, f, t) {
+    humanoid(g, r, f, t, { wide: 1.3, headX: .3, headR: .24, fist: 1.7, stride: .3 });
+    for (const sd of [-1, 1]) { // 어깨 장갑과 배기구
+      g.beginPath(); g.ellipse(-r * .05, sd * r * .82, r * .42, r * .3, 0, 0, TAU); g.fillStyle = gfill(g, r * .4, t, 0, sd * r * .82); g.fill(); rim(g, 1.2);
+      g.fillStyle = '#050505'; for (let k = 0; k < 3; k++) g.fillRect(-r * .3 + k * r * .15, sd * r * .82 - r * .05, r * .07, r * .1);
     }
-  } },
-  thief: { frames: 4, fps: 10, size: 3.8, face: 1, eyes: [[.62, -.25, .18], [.62, .25, .18]], draw(g, r, f, t) {
-    g.beginPath(); g.arc(-r * .85, 0, r * .7, 0, TAU); g.fillStyle = '#28221d'; g.fill(); g.strokeStyle = 'rgba(255,236,220,.12)'; g.lineWidth = 1; g.stroke();
-    g.strokeStyle = '#4a3f36'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(-r * .3, -r * .35); g.lineTo(-r * .2, 0); g.lineTo(-r * .3, r * .35); g.stroke();
-    g.beginPath(); g.ellipse(r * .1, 0, r * .85, r * .75, 0, 0, TAU); g.fillStyle = gfill(g, r * .85, t, r * .1, 0); g.fill(); rim(g);
-    g.strokeStyle = t.lo; g.lineWidth = r * .2; g.lineCap = 'round'; const s = [0, 1, 0, -1][f] * r * .2;
-    for (const sd of [-1, 1]) { g.beginPath(); g.moveTo(r * .3, sd * r * .6); g.lineTo(r * .8 + s * sd, sd * r * .95); g.stroke(); }
-  } },
-  webber: { frames: 4, fps: 10, size: 4.4, face: 1, eyes: [[.62, -.18, .1], [.62, .18, .1], [.74, -.07, .08], [.74, .07, .08]], draw(g, r, f, t) {
-    g.strokeStyle = '#0c0b0b'; g.lineCap = 'round';
-    for (const sd of [-1, 1]) for (let i = 0; i < 4; i++) {
-      const sw = Math.sin(f * 1.57 + i * 1.6 + (sd > 0 ? Math.PI : 0)) * r * .25, bx = r * (.35 - i * .25);
-      const kx = bx + r * (.25 - i * .25) + sw * .5, ky = sd * r * 1.15, fx = bx + r * (.6 - i * .45) + sw, fy = sd * r * 1.75;
-      g.lineWidth = r * .16; g.beginPath(); g.moveTo(bx, sd * r * .3); g.lineTo(kx, ky); g.stroke();
-      g.lineWidth = r * .1; g.beginPath(); g.moveTo(kx, ky); g.lineTo(fx, fy); g.stroke();
-    }
-    g.beginPath(); g.ellipse(-r * .75, 0, r * .8, r * .68, 0, 0, TAU); g.fillStyle = gfill(g, r * .8, t, -r * .75, 0); g.fill(); rim(g);
-    g.fillStyle = 'rgba(210,30,20,.6)'; g.beginPath();
-    g.moveTo(-r * 1.05, -r * .18); g.lineTo(-r * .55, -r * .18); g.lineTo(-r * .8, 0); g.lineTo(-r * .55, r * .18); g.lineTo(-r * 1.05, r * .18); g.lineTo(-r * .8, 0); g.closePath(); g.fill();
-    g.beginPath(); g.ellipse(r * .35, 0, r * .5, r * .45, 0, 0, TAU); g.fillStyle = gfill(g, r * .5, t, r * .35, 0); g.fill(); rim(g);
-  } },
-  giant: { frames: 2, fps: 2, size: 3.5, eyes: [[-.2, -.3, .12], [.2, -.3, .12]], draw(g, r, f, t) {
-    g.fillStyle = t.lo;
-    for (let i = 0; i < 7; i++) { const a = -Math.PI * .85 + i * (Math.PI * .7 / 6); g.beginPath(); g.moveTo(Math.cos(a - .12) * r * .9, Math.sin(a - .12) * r * .9); g.lineTo(Math.cos(a) * r * 1.45, Math.sin(a) * r * 1.45); g.lineTo(Math.cos(a + .12) * r * .9, Math.sin(a + .12) * r * .9); g.fill(); }
-    for (const sd of [-1, 1]) {
-      g.beginPath(); g.arc(sd * r * .95, r * .15, r * .48, 0, TAU); g.fillStyle = gfill(g, r * .5, t, sd * r * .95, r * .15); g.fill(); rim(g);
-      g.beginPath(); g.arc(sd * r * 1.05, r * .65 + (f ? r * .06 : 0) * sd, r * .3, 0, TAU); g.fillStyle = t.mid; g.fill(); rim(g);
-    }
-    g.beginPath(); g.arc(0, 0, r, 0, TAU); g.fillStyle = gfill(g, r, t); g.fill(); rim(g, 1.5);
-    g.strokeStyle = 'rgba(255,236,220,.08)'; g.lineWidth = 2;
-    for (const k of [-.35, .05, .45]) { g.beginPath(); g.arc(0, r * k, r * .8, Math.PI * .15, Math.PI * .85); g.stroke(); }
-    g.beginPath(); g.ellipse(0, -r * .3, r * .42, r * .26, 0, 0, TAU); g.fillStyle = '#000'; g.fill();
-    g.strokeStyle = 'rgba(255,45,20,.5)'; g.lineWidth = 1.6; g.lineJoin = 'round';
-    for (const pts of [[[-.6, .1], [-.35, .3], [-.42, .6]], [[.5, -.05], [.3, .25], [.45, .5], [.3, .75]], [[-.1, .2], [.08, .45], [-.05, .8]]]) {
+    g.strokeStyle = 'rgba(255,45,20,.5)'; g.lineWidth = 1.6; g.lineJoin = 'round'; // 갈라진 장갑 틈의 붉은 빛
+    for (const pts of [[[-.42, -.5], [-.25, -.3], [-.35, -.1]], [[-.4, .2], [-.2, .35], [-.3, .55]], [[-.1, -.15], [.05, 0], [-.05, .2]]]) {
       g.beginPath(); pts.forEach(([x, y], k) => k ? g.lineTo(x * r, y * r) : g.moveTo(x * r, y * r)); g.stroke();
     }
-    g.fillStyle = '#7a716a';
-    for (const sd of [-1, 1]) for (let k = -1; k <= 1; k++) {
-      const x = sd * r * 1.05 + k * r * .14, y = r * .88;
-      g.beginPath(); g.moveTo(x - r * .05, y); g.lineTo(x + k * r * .05, y + r * .25); g.lineTo(x + r * .05, y); g.fill();
-    }
   } },
-  boss: { frames: 1, fps: 0, size: 2.5, eyes: [[-.3, -.15, .12], [.3, -.15, .12], [0, .16, .16], [-.15, -.42, .08], [.15, -.42, .08]], draw(g, r, f, t) {
-    g.beginPath(); for (let i = 0; i <= 36; i++) { const a = i / 36 * TAU, rr = r * (1 + .07 * Math.sin(i * 3) + .04 * Math.sin(i * 7)); g.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); }
-    g.closePath(); g.fillStyle = gfill(g, r, t); g.fill(); rim(g, 2);
-    g.strokeStyle = 'rgba(255,40,25,.45)'; g.lineWidth = 2.2;
-    for (let i = 0; i < 9; i++) { const a = i / 9 * TAU; g.beginPath(); g.moveTo(Math.cos(a) * r * .2, Math.sin(a) * r * .2); g.quadraticCurveTo(Math.cos(a + .4) * r * .6, Math.sin(a + .4) * r * .6, Math.cos(a + .2) * r * .95, Math.sin(a + .2) * r * .95); g.stroke(); }
-    g.beginPath(); g.arc(0, 0, r * .35, 0, TAU); g.fillStyle = '#0a0202'; g.fill();
+  boss: { frames: 2, fps: 1.5, size: 3.0, face: 1, eyes: [[.52, -.12, .07], [.53, 0, .08], [.52, .12, .07], [.45, -.2, .05], [.45, .2, .05]], draw(g, r, f, t) {
+    humanoid(g, r, f, t, { wide: 1.25, headX: .3, headR: .26, fist: 1.6, stride: .2, frames: 2, hand: (sd, sw) => [r * (.7 + .08 * sw * sd), sd * r * .85] });
+    g.fillStyle = t.lo; // 등뼈 판
+    for (let i = 0; i < 4; i++) { const x = -r * (.15 + i * .12); g.beginPath(); g.moveTo(x, -r * .1); g.lineTo(x - r * .14, 0); g.lineTo(x, r * .1); g.closePath(); g.fill(); }
+    g.beginPath(); g.arc(-r * .05, 0, r * .24, 0, TAU); g.fillStyle = '#0a0202'; g.fill(); // 가슴의 어둠의 심장
+    g.strokeStyle = 'rgba(255,40,25,.65)'; g.lineWidth = 2.2; g.beginPath(); g.arc(-r * .05, 0, r * .2, 0, TAU); g.stroke();
+    g.lineWidth = 1.4; g.beginPath();
+    for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; g.moveTo(-r * .05 + Math.cos(a) * r * .24, Math.sin(a) * r * .24); g.lineTo(-r * .05 + Math.cos(a) * r * .5, Math.sin(a) * r * .5); }
+    g.stroke();
   } },
 };
 function skinFX(g, half, r) { // 몸 위에만 얹는 잔무늬와 은은한 광택
@@ -645,7 +638,7 @@ function rimSprite(type, v, f, dir) { // 코어 쪽 가장자리만 빛을 받�
   g.globalCompositeOperation = 'source-in'; g.fillStyle = 'rgb(255,228,178)'; g.fillRect(0, 0, c.width, c.height);
   RIM.set(key, c); return c;
 }
-const SMOKY = { shade: 1, mini: 1, wisp: 1, ghost: 1, summoner: 1, boss: 1 };
+const SMOKY = { wisp: 1, ghost: 1 };
 const SPR = new Map();
 function monSprite(type, v, f, white) {
   const key = type + '|' + (v || '') + '|' + f + (white ? '|w' : '');
@@ -656,7 +649,8 @@ function monSprite(type, v, f, white) {
     const g = c.getContext('2d'); g.drawImage(base, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = 'rgba(255,175,150,.5)'; g.fillRect(0, 0, c.width, c.height);
   } else {
     const A = ART[type], r = MON[type].r * (v && VARIANTS[v].r || 1);
-    c = makeSprite(r * A.size + 8, g => {
+    c = makeSprite(r * A.size * ART_K + 8, g => {
+      g.scale(ART_K, ART_K);
       A.draw(g, r, f, toneFor(type, v));
       skinFX(g, r * A.size / 2 + 4, r);
       if (v === 'red' || v === 'bright') { // 핏빛 균열 / 빛 줄기
@@ -1517,6 +1511,12 @@ function drawMon(m) {
     ctx.globalAlpha = .45 + .35 * p; ctx.drawImage(m.type === 'bomber' ? GLOW_O : GLOW_R, m.x - s, m.y + bob - s, s * 2, s * 2);
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
   }
+  if (m.type === 'bat') {
+    const c = Math.cos(m.ang), s = Math.sin(m.ang), fl = .7 + .3 * Math.sin(G.t * 30 + m.wob);
+    ctx.globalCompositeOperation = 'lighter';
+    for (const sd of [-1, 1]) { const x = m.x - c * m.r * 1.1 - s * sd * m.r * .3, y = m.y - s * m.r * 1.1 + c * sd * m.r * .3, z = m.r * .7 * fl; ctx.globalAlpha = .8 * a; ctx.drawImage(GLOW_R, x - z, y - z, z * 2, z * 2); }
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  }
   if (m.type === 'summoner') {
     ctx.strokeStyle = 'rgba(255,50,30,.4)'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 6]); ctx.lineDashOffset = G.t * 20;
     ctx.beginPath(); ctx.ellipse(m.x, m.y + m.r * .9, m.r * 1.6, m.r * .55, 0, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
@@ -1531,7 +1531,7 @@ function drawEyes(m) {
   const bob = A.face ? 0 : Math.sin(G.t * 3 + m.wob) * m.r * .07, big = m.v === 'black' ? 1.25 : 1;
   const blink = (Math.sin(G.t * .9 + m.wob * 5) > .985) ? .2 : 1;
   for (const [ex, ey, es] of A.eyes) {
-    const x = m.x + (ex * c - ey * s) * m.r, y = m.y + bob + (ex * s + ey * c) * m.r, sz = es * m.r * 2.4 * big;
+    const k = m.r * ART_K, x = m.x + (ex * c - ey * s) * k, y = m.y + bob + (ex * s + ey * c) * k, sz = es * k * 2.9 * big;
     ctx.drawImage(EYE, x - sz, y - sz * blink, sz * 2, sz * 2 * blink);
   }
 }
