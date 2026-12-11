@@ -138,8 +138,9 @@
     어둠은 <b>사람을 흉내 내도록 만든 침공 병기</b>를 보냈다. 걷는 법, 서는 법, 무기를 드는 법까지 사람을 베꼈지만 그 안에 사람은 없다.<br>
     너는 정화용 거미 로봇 <b id="unitStory">L-8</b>. 병기의 잔해와 자원을 불꽃에 던져 넣어라.
     불꽃이 오래 타오를수록 어둠이 한 겹씩 걷힌다. 다섯 겹을 걷어내면 세계가 돌아온다.</p>
+  <p id="fallen" style="font-size:13px;color:#b0544a"></p>
   <div class="shards"><span id="shardIco"></span>빛 파편 <b id="shardN">0</b></div>
-  <p style="font-size:13px">기체가 쓰러지면 다음 번호가 이어받는다. 빛 파편으로 L 시리즈 전체를 영구 강화할 수 있다.</p>
+  <p style="font-size:13px">기체는 한 번 쓰러지면 돌아오지 않는다. 다음 번호가 이어받고, 빛 파편으로 쌓은 강화는 L 시리즈 전체에 남는다.</p>
   <div class="meta" id="metaGrid"></div>
   <div class="btns">
     <button class="main" id="goBtn">출격</button>
@@ -157,7 +158,7 @@
       <li><b>채굴</b>: 고사목·석탄·빛 결정 옆에 붙어 있으면 자동으로 캔다. 적이 떨군 주황 불씨도 자동으로 줍는다.</li>
       <li><b>연소</b>: 연료를 실은 채 코어 가까이 가면 자동으로 불꽃에 넣는다.</li>
       <li><b>정화</b>: 화력이 흰 기준선 위에 있는 동안 정화 게이지가 찬다. 기준 아래로 떨어지면 게이지가 천천히 줄어든다. 다 차면 다음 단계.</li>
-      <li><b>패배</b>: 코어 체력이 0이 되면 끝. 로봇이 쓰러지면 8초 뒤 다음 번호의 기체(L-8 → L-9 → L-10 …)가 코어 옆에서 출격한다. 번호는 다음 판에도 이어진다 (싣고 있던 연료는 떨어뜨린다).</li>
+      <li><b>패배</b>: 코어가 무너지거나 로봇이 쓰러지면 그 판은 끝. 쓰러진 기체는 돌아오지 않고, 다음 판은 다음 번호의 기체(L-8 → L-9 → L-10 …)가 출격한다.</li>
       <li><b>카드와 핫바</b>: 레벨이 오르면 카드 3장이 날아온다. 고른 카드는 아래 핫바에 쌓인다. 스킬 칸(오른쪽 큰 칸)을 누르면 스킬 발동. 1회용·3회용이라 다 쓰면 사라진다. (키보드: 1~4)</li>
       <li><b>일시정지</b>: 오른쪽 위 버튼. 앱을 벗어나도 자동으로 멈춘다.</li>
     </ul>
@@ -773,7 +774,7 @@ function newRun() {
     core: { x: 0, y: 0, r: 30, hp: 0, maxHp: 0, hitT: 0 },
     mons: [], shots: [], eshots: [], items: [], nodes: [], fx: [], parts: [], texts: [], mines: [], turrets: [], webs: [], strikes: [],
     spawnAcc: 0, waveT: 70, waveArrow: null, bossSpawned: false, bossKilled: false, banners: [], shake: 0,
-    camX: 0, camY: 90, lost: 0, hpf: 1, flashT: 0, fuelIn: 0, pulseT: 2, hud: { robot: { x: 12, y: 12, w: 250, h: 100 }, stage: { x: 12, y: 12, w: 250, h: 100 } },
+    camX: 0, camY: 90, lostUnit: 0, hpf: 1, flashT: 0, fuelIn: 0, pulseT: 2, hud: { robot: { x: 12, y: 12, w: 250, h: 100 }, stage: { x: 12, y: 12, w: 250, h: 100 } },
   };
   G.core.maxHp = G.core.hp = 600 * (1 + .1 * ML('core'));
   R = {
@@ -966,10 +967,11 @@ function damageRobot(d) {
   if (R.hp <= 0) robotDie();
 }
 function robotDie() {
-  R.hp = 0; R.dead = 8; burst(R.x, R.y, '#ff8a1f', 30, 260); smoke(R.x, R.y, 12, 20); sfx('boom'); G.shake = .5;
-  if (R.cargo > 0) { dropFuel(R.x, R.y, R.cargo); R.cargo = 0; }
-  const old = save.unit; save.unit++; G.lost++; writeSave();
-  banner(`${unitName(old)} 파손! 8초 뒤 ${unitName()}${josa(save.unit, '이', '가')} 출격한다`, '#ff5a3c');
+  // 로봇이 쓰러지면 그 판은 끝. 다음 출격은 다음 번호의 기체가 맡는다
+  R.hp = 0; R.dead = 999; burst(R.x, R.y, '#ff8a1f', 40, 300); smoke(R.x, R.y, 16, 22); sfx('boom'); G.shake = .6;
+  G.lostUnit = save.unit; save.unit++; writeSave();
+  banner(`${unitName(G.lostUnit)} 신호 끊김`, '#ff5a3c');
+  if (state === 'play') endRun(false);
 }
 function damageCore(d, silent) {
   const c = G.core; c.hp -= d; if (!silent) { c.hitT = 1.5; addText(rand(-20, 20), -c.r - 10, '-' + Math.round(d), '#ff7a4a'); }
@@ -1904,6 +1906,8 @@ function renderLobby() {
   }
   const b = save.best;
   $('unitStory').textContent = unitName();
+  const gone = save.unit - 8;
+  $('fallen').textContent = gone > 0 ? (gone === 1 ? `앞선 기체 ${unitName(8)}${josa(8, '은', '는')} 돌아오지 못했다.` : `앞선 기체 ${gone}대(${unitName(8)} ~ ${unitName(save.unit - 1)})가 돌아오지 못했다.`) : '';
   $('record').textContent = save.runs ? `최고 기록: ${b.stage >= 6 ? '세계 정화 완료' : b.stage + '단계 도달'} · 최장 ${fmt(b.time)} · 출격 ${save.runs}회 · 정화 성공 ${save.wins}회 · 대기 중인 기체 ${unitName()}` : '';
 }
 function goLobby() { state = 'lobby'; G = null; R = null; renderLobby(); show('lobby'); }
@@ -1924,9 +1928,12 @@ function endRun(won) {
   if (reached > save.best.stage) save.best.stage = reached;
   save.best.time = Math.max(save.best.time, G.t);
   writeSave();
-  $('resTitle').textContent = won ? '세계가 빛을 되찾았다' : '불꽃이 꺼졌다…';
-  $('resStory').textContent = won ? `${unitName()}${josa(save.unit, '은', '는')} 마지막 장작을 던져 넣었다. 사람을 흉내 내던 병기들이 빛 속에서 하나씩 멈춰 선다. 이제 이 땅을 걸어 다닐 것은 진짜 사람들뿐이다.` : `${unitName()}${josa(save.unit, '이', '가')} 잿더미 속에서 다시 일어난다. 병기들은 오늘도 배웠다. ${unitName()}도 배워서 돌아가자.`;
-  const rows = [['도달 단계', won ? '5단계 정화 완료' : `${G.stage + 1}단계`], ['플레이 시간', fmt(G.t)], ['처치', G.kills], ['로봇 레벨', G.level], ['쓰러진 기체', G.lost ? `${G.lost}대 (${unitName(save.unit - G.lost)} → ${unitName()})` : '0대'], ['태운 연료', Math.floor(G.fuelIn)],
+  const lu = G.lostUnit;
+  $('resTitle').textContent = won ? '세계가 빛을 되찾았다' : lu ? `${unitName(lu)} 파손` : '불꽃이 꺼졌다…';
+  $('resStory').textContent = won ? `${unitName()}${josa(save.unit, '은', '는')} 마지막 장작을 던져 넣었다. 사람을 흉내 내던 병기들이 빛 속에서 하나씩 멈춰 선다. 이제 이 땅을 걸어 다닐 것은 진짜 사람들뿐이다.`
+    : lu ? `${unitName(lu)}의 신호가 끊겼다. 병기들은 오늘도 배웠다. 격납고에서 ${unitName()}${josa(save.unit, '이', '가')} 눈을 뜬다.`
+    : `코어가 무너졌다. ${unitName()}${josa(save.unit, '은', '는')} 잿더미에서 몸을 일으켜 격납고로 돌아간다. 다음엔 불꽃을 지켜 내자.`;
+  const rows = [['도달 단계', won ? '5단계 정화 완료' : `${G.stage + 1}단계`], ['플레이 시간', fmt(G.t)], ['처치', G.kills], ['로봇 레벨', G.level], ['기체', lu ? `${unitName(lu)} 파손 → 다음은 ${unitName()}` : `${unitName()} 귀환`], ['태운 연료', Math.floor(G.fuelIn)],
     ['파편: 처치', '+' + shK], ['파편: 단계', '+' + shS], ['파편: 시간', '+' + shT]];
   if (shB) rows.push(['파편: 어둠의 심장', '+' + shB]);
   if (shW) rows.push(['파편: 정화 완료', '+' + shW]);
